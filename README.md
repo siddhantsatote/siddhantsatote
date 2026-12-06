@@ -53,13 +53,13 @@
 <br>
 
 <h3 align="center">Walk through my work</h3>
-<sub>A small pixel town. Each building is a part of my work.</sub>
+<sub>A pixel town you can play. Each building holds a part of my work.</sub>
 
 <p align="center">
-  <a href="https://siddhantsatote.github.io/siddhantsatote/game/"><img src="game/preview.png" width="70%" alt="Pixel town game. Click to play." /></a>
+  <a href="https://siddhantsatote.github.io/siddhantsatote/game/"><img src="game/preview.gif" width="70%" alt="Animated tour of Siddh's pixel town. Click to play it." /></a>
 </p>
 
-<p align="center"><a href="https://siddhantsatote.github.io/siddhantsatote/game/"><b>Play Siddh's Town</b></a></p>
+<p align="center"><a href="https://siddhantsatote.github.io/siddhantsatote/game/"><b>&#9654; Play Siddh's Town</b></a> &middot; arrow keys or the on-screen pad</p>
 
 <br>
 

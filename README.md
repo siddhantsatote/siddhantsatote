@@ -16,6 +16,42 @@
 
 <br>
 
+<h3 align="center">Embedded & Aerospace</h3>
+<sub>Hardware I design, wire and fly</sub>
+
+<p align="center">
+  <img src="cards/projects/monocopter.svg" width="49%" alt="monocopter" />
+  <img src="cards/projects/tvc-rocket.svg" width="49%" alt="tvc-rocket" />
+</p>
+
+<p align="center">
+  <img src="cards/projects/helios-x.svg" width="49%" alt="helios-x" />
+  <a href="https://github.com/siddhantsatote/droneintersept"><img src="cards/projects/drone-detector.svg" width="49%" alt="drone-detector" /></a>
+</p>
+
+<h3 align="center">Software Freelancing</h3>
+<sub>Event platforms shipped under Ace Event Management</sub>
+
+<p align="center">
+  <img src="cards/projects/bioenergy-expo.svg" width="49%" alt="bioenergy-expo" />
+  <img src="cards/projects/stall-booking.svg" width="49%" alt="stall-booking" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/siddhantsatote/aetheron"><img src="cards/projects/aetheron.svg" width="49%" alt="aetheron" /></a>
+  <a href="https://github.com/siddhantsatote/trucktalk-ai"><img src="cards/projects/trucktalk.svg" width="49%" alt="trucktalk" /></a>
+</p>
+
+<h3 align="center">Own Projects</h3>
+<sub>Things I build for myself</sub>
+
+<p align="center">
+  <a href="https://github.com/siddhantsatote/code-sentinel"><img src="cards/projects/codebreaker.svg" width="49%" alt="codebreaker" /></a>
+  <img src="cards/projects/eventos.svg" width="49%" alt="eventos" />
+</p>
+
+<br>
+
 <!-- 12-Month GitHub Contributions Chart & Streak Metrics -->
 <a href="https://github.com/siddhantsatote">
   <img src="cards/contributions-chart.svg" width="100%" alt="The Last 12 Months on GitHub" />

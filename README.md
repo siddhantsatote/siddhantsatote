@@ -52,6 +52,17 @@
 
 <br>
 
+<h3 align="center">Walk through my work</h3>
+<sub>A small pixel town. Each building is a part of my work.</sub>
+
+<p align="center">
+  <a href="https://siddhantsatote.github.io/siddhantsatote/game/"><img src="game/preview.png" width="70%" alt="Pixel town game. Click to play." /></a>
+</p>
+
+<p align="center"><a href="https://siddhantsatote.github.io/siddhantsatote/game/"><b>Play Siddh's Town</b></a></p>
+
+<br>
+
 <!-- 12-Month GitHub Contributions Chart & Streak Metrics -->
 <a href="https://github.com/siddhantsatote">
   <img src="cards/contributions-chart.svg" width="100%" alt="The Last 12 Months on GitHub" />

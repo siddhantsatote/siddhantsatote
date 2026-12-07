@@ -177,7 +177,7 @@ def hero():
     b += f'<line x1="{X}" y1="{Y+34}" x2="{X+460}" y2="{Y+34}" stroke="{LN}" stroke-width="1"/>'
     for vx in (X + 150, X + 300): b += f'<line x1="{vx}" y1="{Y+34}" x2="{vx}" y2="{Y+70}" stroke="{LN}" stroke-width="1"/>'
     b += t(X + 10, Y + 13, "TITLE", 10, AC, ls=1.5) + t(X + 10, Y + 28, "Full-stack · AI · Embedded", 15, TX)
-    for vx, lab, val in ((X, "DRAWN BY", "S. SATOTE"), (X + 150, "LOCATION", "PUNE, IN"), (X + 300, "SHEET", "00 OF 07")):
+    for vx, lab, val in ((X, "DRAWN BY", "S. SATOTE"), (X + 150, "LOCATION", "PUNE, IN"), (X + 300, "SHEET", "00 OF 06")):
         b += t(vx + 10, Y + 47, lab, 10, AC, ls=1.5) + t(vx + 10, Y + 63, val, 15, TX)
     return wrap(1200, 600, b)
 
@@ -189,6 +189,5 @@ for th in THEMES:
             save(f"row-{rid.lower()}-{th}.svg", row(th, rid, name, sp, tags, link))
     save(f"head-05-{th}.svg", header(th, "05", "Specifications", "STACK"))
     save(f"head-06-{th}.svg", header(th, "06", "Flight log", "A SNAKE EATS MY COMMITS"))
-    save(f"head-07-{th}.svg", header(th, "07", "Interactive", "WALK THE TOWN"))
     save(f"spec-{th}.svg", spec(th))
     save(f"foot-{th}.svg", footer(th))

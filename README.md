@@ -30,11 +30,6 @@
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="sheets/head-06-dark.svg"><img src="sheets/head-06-light.svg" width="100%" alt="Sheet 06, Flight log"></picture></div>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siddhantsatote/siddhantsatote/output/github-contribution-grid-snake-dark.svg"><img src="https://raw.githubusercontent.com/siddhantsatote/siddhantsatote/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating my GitHub contributions"></picture></p>
 <br>
-<div><picture><source media="(prefers-color-scheme: dark)" srcset="sheets/head-07-dark.svg"><img src="sheets/head-07-light.svg" width="100%" alt="Sheet 07, Interactive"></picture></div>
-<p align="center"><a href="https://siddhantsatote.github.io/siddhantsatote/game/"><img src="game/preview.gif" width="64%" alt="Animated tour of a playable pixel town. Click to play."></a></p>
-<p align="center"><a href="https://siddhantsatote.github.io/siddhantsatote/game/"><b>&#9654; Walk the town</b></a> &middot; each building is a part of my work</p>
-
-<br>
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="sheets/foot-dark.svg"><img src="sheets/foot-light.svg" width="100%" alt="End of set"></picture></div>
 
 <p align="center"><a href="https://www.linkedin.com/in/siddhantsatote/">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://github.com/siddhantsatote">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://siddhantsatote.github.io">Website</a></p>

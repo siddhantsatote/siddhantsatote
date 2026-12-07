@@ -135,38 +135,42 @@ def hero():
     b += t(64, 452, "PUNE, INDIA · ALARD COLLEGE OF ENGINEERING · LEADS ATHERHACKS", 13, MU, ls=.5)
     b += t(64, 522, "NOTES", 12, AC, ls=2)
     b += t(64, 544, "1. TEST BEFORE YOU TRUST.   2. SHIP THE REPO.", 13, MU, ls=.5)
-    # rocket
-    R = f'<g id="rocket" stroke="{LN}" stroke-width="2" fill="none" stroke-linejoin="round">'
-    R += '<animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
-    R += f'<path d="M860 205 C860 150 885 105 900 82 C915 105 940 150 940 205 Z" fill="{BG}"/>'
-    R += f'<rect x="860" y="205" width="80" height="150" fill="{BG}"/>'
-    R += f'<line x1="860" y1="226" x2="940" y2="226" stroke-width="1"/>'
-    R += f'<rect x="874" y="238" width="52" height="34" rx="2" stroke-width="1.4"/><circle cx="884" cy="248" r="3" fill="{AC}" stroke="none"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>'
-    R += f'<line x1="892" y1="248" x2="918" y2="248" stroke-width="1"/><line x1="880" y1="258" x2="918" y2="258" stroke-width="1"/>'
-    R += f'<rect x="874" y="282" width="52" height="58" rx="2" stroke-width="1.4"/><line x1="874" y1="301" x2="926" y2="301" stroke-width="1"/><line x1="874" y1="320" x2="926" y2="320" stroke-width="1"/>'
-    R += f'<rect x="886" y="355" width="28" height="10" stroke-width="1.6"/>'
-    R += f'<path d="M862 330 L826 408 M818 408 H834 M938 330 L974 408 M966 408 H982" stroke-width="2"/>'
-    R += (f'<g><animateTransform attributeName="transform" type="rotate" values="-9 900 365;9 900 365;-9 900 365" dur="3.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
-          f'<path d="M888 365 L912 365 L922 408 L878 408 Z" fill="{BG}"/>'
-          f'<path d="M882 408 L900 452 L918 408 Z" fill="{AC}" stroke="none"><animate attributeName="opacity" values=".95;.6;.95" dur=".35s" repeatCount="indefinite"/></path>'
-          f'<path d="M892 408 L900 434 L908 408 Z" fill="#ffd9c4" stroke="none"/></g>')
-    R += f'<circle cx="900" cy="388" r="40" stroke-dasharray="5 4" stroke-width="1" opacity=".8"/>'
-    R += '</g>'
-    b += f'<line x1="900" y1="58" x2="900" y2="490" stroke="{LN}" stroke-width="1" stroke-dasharray="16 4 3 4" opacity=".7"/>'
-    b += R
+    # drone (plan view)
+    CX, CY, D, PR = 900, 262, 78, 50
+    b += f'<line x1="900" y1="108" x2="900" y2="442" stroke="{LN}" stroke-width="1" stroke-dasharray="16 4 3 4" opacity=".7"/>'
+    b += f'<line x1="738" y1="262" x2="1062" y2="262" stroke="{LN}" stroke-width="1" stroke-dasharray="16 4 3 4" opacity=".7"/>'
+    G = f'<g stroke="{LN}" stroke-width="2" fill="none" stroke-linejoin="round">'
+    for ang in (45, 135, 225, 315):
+        G += f'<rect x="6" y="-5" width="{D*1.414-6:.1f}" height="10" rx="2" fill="{BG}" transform="translate({CX} {CY}) rotate({ang})"/>'
+    G += f'<rect x="872" y="224" width="56" height="76" rx="9" fill="{BG}"/>'
+    G += f'<rect x="882" y="236" width="36" height="26" rx="2" stroke-width="1.4"/>'
+    G += f'<circle cx="890" cy="244" r="3" fill="{AC}" stroke="none"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>'
+    G += f'<line x1="897" y1="244" x2="912" y2="244" stroke-width="1"/><line x1="888" y1="253" x2="912" y2="253" stroke-width="1"/>'
+    G += f'<rect x="882" y="270" width="36" height="22" rx="2" stroke-width="1.4"/><line x1="894" y1="270" x2="894" y2="292" stroke-width="1"/><line x1="906" y1="270" x2="906" y2="292" stroke-width="1"/>'
+    G += f'<path d="M893 218 L900 206 L907 218 Z" fill="{AC}" stroke="none"/>'
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        mx, my = CX + sx * D, CY + sy * D
+        direction = ("0", "360") if i in (0, 3) else ("360", "0")
+        G += f'<circle cx="{mx}" cy="{my}" r="{PR}" stroke-dasharray="5 4" stroke-width="1" opacity=".85"/>'
+        G += (f'<g transform="translate({mx} {my})"><g><animateTransform attributeName="transform" type="rotate" from="{direction[0]}" to="{direction[1]}" dur=".7s" repeatCount="indefinite"/>'
+              f'<ellipse cx="0" cy="0" rx="{PR-3}" ry="4.5" fill="{LN}" fill-opacity=".28" stroke-width="1.2"/></g>'
+              f'<circle r="11" fill="{BG}"/><circle r="4" fill="{LN}" stroke="none"/></g>')
+    G += '</g>'
+    b += G
     # callouts
     def lead(x1, y1, x2, y2): return f'<polyline points="{x1},{y1} {x2},{y2}" fill="none" stroke="{AC}" stroke-width="1.2"/><circle cx="{x1}" cy="{y1}" r="2.5" fill="{AC}"/>'
-    b += lead(874, 255, 818, 255) + lead(874, 311, 818, 311)
-    b += t(808, 260, "FLIGHT COMPUTER · ESP32", 15, TX, anchor="end")
-    b += t(808, 316, "PID LOOP · LIVE TELEMETRY", 15, TX, anchor="end")
-    b += lead(940, 388, 1000, 388)
-    b += t(1008, 393, "TVC GIMBAL", 15, TX)
-    b += t(1008, 413, "DETAIL A", 11, MU, ls=1)
+    b += lead(882, 249, 760, 249) + lead(882, 281, 760, 281)
+    b += t(750, 254, "ESP32 CONTROLLER", 15, TX, anchor="end")
+    b += t(750, 286, "BATTERY · POWER", 15, TX, anchor="end")
+    b += lead(CX + D + 12, CY - D - 8, 1028, 150) + f'<polyline points="1028,150 1040,150" fill="none" stroke="{AC}" stroke-width="1.2"/>'
+    b += t(1046, 155, "MOTOR · PROP", 15, TX)
+    b += t(1046, 175, "DETAIL A", 11, MU, ls=1)
     # dimension
-    b += (f'<g stroke="{LN}" stroke-width="1" fill="none"><line x1="950" y1="82" x2="1138" y2="82" stroke-dasharray="3 3" opacity=".6"/>'
-          f'<line x1="990" y1="452" x2="1138" y2="452" stroke-dasharray="3 3" opacity=".6"/>'
-          f'<line x1="1130" y1="82" x2="1130" y2="452"/><path d="M1126 94 L1130 82 L1134 94 M1126 440 L1130 452 L1134 440" fill="{LN}" stroke="none"/></g>')
-    b += f'<text transform="translate(1152 267) rotate(-90)" font-family="{MONO}" font-size="12" fill="{MU}" text-anchor="middle" letter-spacing="3">AIRFRAME</text>'
+    b += (f'<g stroke="{LN}" stroke-width="1" fill="none"><line x1="{CX-D-PR}" y1="392" x2="{CX-D-PR}" y2="426" stroke-dasharray="3 3" opacity=".6"/>'
+          f'<line x1="{CX+D+PR}" y1="392" x2="{CX+D+PR}" y2="426" stroke-dasharray="3 3" opacity=".6"/>'
+          f'<line x1="{CX-D-PR}" y1="418" x2="{CX+D+PR}" y2="418"/>'
+          f'<path d="M{CX-D-PR+12} 414 L{CX-D-PR} 418 L{CX-D-PR+12} 422 M{CX+D+PR-12} 414 L{CX+D+PR} 418 L{CX+D+PR-12} 422" fill="{LN}" stroke="none"/></g>')
+    b += t(CX, 410, "SPAN", 12, MU, anchor="middle", ls=3)
     # title block
     X, Y = 700, 486
     b += f'<rect x="{X}" y="{Y}" width="460" height="70" fill="{BG}" stroke="{LN}" stroke-width="1.5"/>'

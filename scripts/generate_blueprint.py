@@ -135,42 +135,89 @@ def hero():
     b += t(64, 452, "PUNE, INDIA · ALARD COLLEGE OF ENGINEERING · LEADS ATHERHACKS", 13, MU, ls=.5)
     b += t(64, 522, "NOTES", 12, AC, ls=2)
     b += t(64, 544, "1. TEST BEFORE YOU TRUST.   2. SHIP THE REPO.", 13, MU, ls=.5)
-    # drone (plan view)
-    CX, CY, D, PR = 900, 262, 78, 50
-    b += f'<line x1="900" y1="108" x2="900" y2="442" stroke="{LN}" stroke-width="1" stroke-dasharray="16 4 3 4" opacity=".7"/>'
-    b += f'<line x1="738" y1="262" x2="1062" y2="262" stroke="{LN}" stroke-width="1" stroke-dasharray="16 4 3 4" opacity=".7"/>'
-    G = f'<g stroke="{LN}" stroke-width="2" fill="none" stroke-linejoin="round">'
-    for ang in (45, 135, 225, 315):
-        G += f'<rect x="6" y="-5" width="{D*1.414-6:.1f}" height="10" rx="2" fill="{BG}" transform="translate({CX} {CY}) rotate({ang})"/>'
-    G += f'<rect x="872" y="224" width="56" height="76" rx="9" fill="{BG}"/>'
-    G += f'<rect x="882" y="236" width="36" height="26" rx="2" stroke-width="1.4"/>'
-    G += f'<circle cx="890" cy="244" r="3" fill="{AC}" stroke="none"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>'
-    G += f'<line x1="897" y1="244" x2="912" y2="244" stroke-width="1"/><line x1="888" y1="253" x2="912" y2="253" stroke-width="1"/>'
-    G += f'<rect x="882" y="270" width="36" height="22" rx="2" stroke-width="1.4"/><line x1="894" y1="270" x2="894" y2="292" stroke-width="1"/><line x1="906" y1="270" x2="906" y2="292" stroke-width="1"/>'
-    G += f'<path d="M893 218 L900 206 L907 218 Z" fill="{AC}" stroke="none"/>'
+    # drone (isometric 3D, true plane geometry so the props spin correctly)
+    import math
+    TH, PH, SC = math.radians(35), math.radians(32), 1.25
+    OX, OY = 905, 270
+    TOP, SD1, SD2 = "#17407a", "#0d2b55", "#0a2346"
+    def proj(x, y, z):
+        x1 = x * math.cos(TH) - y * math.sin(TH); y1 = x * math.sin(TH) + y * math.cos(TH)
+        return x1 * SC, -(z * math.cos(PH) + y1 * math.sin(PH)) * SC, y1 * math.cos(PH) - z * math.sin(PH)
+    def plane(ox, oy, z):
+        e, f, _ = proj(ox, oy, z); a, c, _ = proj(ox + 1, oy, z); bb, d, _ = proj(ox, oy + 1, z)
+        return (a - e, c - f, bb - e, d - f, e, f)
+    def mat(m): return "matrix(%.4f %.4f %.4f %.4f %.2f %.2f)" % m
+    def vis(nx, ny, nz): return -(nx * math.sin(TH) + ny * math.cos(TH)) * math.cos(PH) + nz * math.sin(PH) > 1e-6
+    def pts(ps): return " ".join("%.1f,%.1f" % (q[0], q[1]) for q in ps)
+    def box(cx, cy, cz, hx, hy, hz, rot):
+        ca, sa = math.cos(rot), math.sin(rot)
+        W = lambda lx, ly, lz: proj(cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, cz + lz)
+        out = ""
+        faces = [((0, 0, 1), TOP, [(-hx, -hy, hz), (hx, -hy, hz), (hx, hy, hz), (-hx, hy, hz)]),
+                 ((ca, sa, 0), SD1, [(hx, -hy, -hz), (hx, hy, -hz), (hx, hy, hz), (hx, -hy, hz)]),
+                 ((-ca, -sa, 0), SD1, [(-hx, -hy, -hz), (-hx, hy, -hz), (-hx, hy, hz), (-hx, -hy, hz)]),
+                 ((-sa, ca, 0), SD2, [(-hx, hy, -hz), (hx, hy, -hz), (hx, hy, hz), (-hx, hy, hz)]),
+                 ((sa, -ca, 0), SD2, [(-hx, -hy, -hz), (hx, -hy, -hz), (hx, -hy, hz), (-hx, -hy, hz)])]
+        for n, fill, corners in faces:
+            if vis(*n): out += f'<polygon points="{pts([W(*q) for q in corners])}" fill="{fill}"/>'
+        return out
+    def cyl(mx, my, z0, z1, r):
+        mt, mb = plane(mx, my, z1), plane(mx, my, z0)
+        k = math.hypot(mt[0], mt[2]); du, dv = r * mt[0] / k, r * mt[2] / k
+        sp = [proj(mx + du, my + dv, z1), proj(mx - du, my - dv, z1), proj(mx - du, my - dv, z0), proj(mx + du, my + dv, z0)]
+        return (f'<g transform="{mat(mb)}"><circle r="{r}" fill="{SD2}" vector-effect="non-scaling-stroke"/></g>'
+                f'<polygon points="{pts(sp)}" fill="{SD1}"/>'
+                f'<g transform="{mat(mt)}"><circle r="{r}" fill="{TOP}" vector-effect="non-scaling-stroke"/><circle r="{r*.35:.1f}" fill="{LN}" stroke="none"/></g>')
+    def prop(mx, my, z, i):
+        d = ("0", "360") if i % 2 == 0 else ("360", "0")
+        return (f'<g transform="{mat(plane(mx, my, z))}"><circle r="48" fill="{LN}" fill-opacity=".07" stroke-dasharray="5 4" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".9"/>'
+                f'<g><animateTransform attributeName="transform" type="rotate" from="{d[0]}" to="{d[1]}" dur=".7s" repeatCount="indefinite"/>'
+                f'<ellipse rx="45" ry="4.5" fill="{LN}" fill-opacity=".3" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>'
+                f'<circle r="5" fill="{BG}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></g>')
+    M = 78
+    items = []
     for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-        mx, my = CX + sx * D, CY + sy * D
-        direction = ("0", "360") if i in (0, 3) else ("360", "0")
-        G += f'<circle cx="{mx}" cy="{my}" r="{PR}" stroke-dasharray="5 4" stroke-width="1" opacity=".85"/>'
-        G += (f'<g transform="translate({mx} {my})"><g><animateTransform attributeName="transform" type="rotate" from="{direction[0]}" to="{direction[1]}" dur=".7s" repeatCount="indefinite"/>'
-              f'<ellipse cx="0" cy="0" rx="{PR-3}" ry="4.5" fill="{LN}" fill-opacity=".28" stroke-width="1.2"/></g>'
-              f'<circle r="11" fill="{BG}"/><circle r="4" fill="{LN}" stroke="none"/></g>')
-    G += '</g>'
-    b += G
+        mx, my = sx * M, sy * M; ang = math.atan2(sy, sx)
+        items.append((proj(mx * .55, my * .55, 0)[2], box(mx * .55 * 1.0, my * .55 * 1.0, 0, 48, 5, 4, ang)))
+        lx, ly = sx * 42, sy * 42
+        leg = (f'<polyline points="{pts([proj(sx*22, sy*22, -8), proj(lx, ly, -46)])}" fill="none" stroke-width="2.6"/>'
+               f'<polyline points="{pts([proj(lx - 8, ly, -46), proj(lx + 8, ly, -46)])}" fill="none" stroke-width="2.6"/>')
+        items.append((proj(lx, ly, -30)[2], leg))
+        items.append((proj(mx, my, 10)[2] - 0.5, cyl(mx, my, 4, 16, 12) + prop(mx, my, 20, i)))
+    items.append((proj(0, 40, -12)[2], box(0, 40, -12, 9, 10, 7, 0)))
+    fc = plane(0, 0, 12)
+    body = box(0, 0, 2, 28, 28, 10, 0)
+    body += (f'<g transform="{mat(fc)}" fill="none" stroke-width="1.4"><rect x="-20" y="2" width="40" height="22" rx="2" fill="{BG}" vector-effect="non-scaling-stroke"/>'
+             f'<circle cx="-13" cy="9" r="2.6" fill="{AC}" stroke="none"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>'
+             f'<line x1="-6" y1="9" x2="14" y2="9" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="-14" y1="17" x2="14" y2="17" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+             f'<rect x="-20" y="-24" width="40" height="20" rx="2" fill="{BG}" vector-effect="non-scaling-stroke"/><line x1="-7" y1="-24" x2="-7" y2="-4" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="7" y1="-24" x2="7" y2="-4" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+             f'<path d="M-6 28 L0 36 L6 28 Z" fill="{AC}" stroke="none"/></g>')
+    items.append((proj(0, 0, 2)[2], body))
+    items.sort(key=lambda it: -it[0])
+    shadow = (f'<g transform="{mat(plane(0, 0, -50))}"><circle r="72" fill="{LN}" fill-opacity=".08" stroke-dasharray="5 4" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></g>'
+              f'<polyline points="{pts([proj(0, 0, -8), proj(0, 0, -50)])}" fill="none" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>')
+    D = (f'<g transform="translate({OX} {OY})" stroke="{LN}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">{shadow}'
+         f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
+         + "".join(i[1] for i in items) + '</g></g>')
+    b += D
+    # axis triad
+    TX0, TY0 = 1098, 416
+    for lab, v in (("X", (1, 0, 0)), ("Y", (0, 1, 0)), ("Z", (0, 0, 1))):
+        px, py, _ = proj(*v); n = math.hypot(px, py); px, py = px / n * 34, py / n * 34
+        b += f'<line x1="{TX0}" y1="{TY0}" x2="{TX0+px:.1f}" y2="{TY0+py:.1f}" stroke="{LN}" stroke-width="1.4"/>'
+        b += t(f"{TX0+px*1.32:.1f}", f"{TY0+py*1.32+4:.1f}", lab, 11, MU, anchor="middle")
+    b += f'<circle cx="{TX0}" cy="{TY0}" r="2.5" fill="{AC}"/>'
     # callouts
-    def lead(x1, y1, x2, y2): return f'<polyline points="{x1},{y1} {x2},{y2}" fill="none" stroke="{AC}" stroke-width="1.2"/><circle cx="{x1}" cy="{y1}" r="2.5" fill="{AC}"/>'
-    b += lead(882, 249, 760, 249) + lead(882, 281, 760, 281)
-    b += t(750, 254, "ESP32 CONTROLLER", 15, TX, anchor="end")
-    b += t(750, 286, "BATTERY · POWER", 15, TX, anchor="end")
-    b += lead(CX + D + 12, CY - D - 8, 1028, 150) + f'<polyline points="1028,150 1040,150" fill="none" stroke="{AC}" stroke-width="1.2"/>'
-    b += t(1046, 155, "MOTOR · PROP", 15, TX)
-    b += t(1046, 175, "DETAIL A", 11, MU, ls=1)
-    # dimension
-    b += (f'<g stroke="{LN}" stroke-width="1" fill="none"><line x1="{CX-D-PR}" y1="392" x2="{CX-D-PR}" y2="426" stroke-dasharray="3 3" opacity=".6"/>'
-          f'<line x1="{CX+D+PR}" y1="392" x2="{CX+D+PR}" y2="426" stroke-dasharray="3 3" opacity=".6"/>'
-          f'<line x1="{CX-D-PR}" y1="418" x2="{CX+D+PR}" y2="418"/>'
-          f'<path d="M{CX-D-PR+12} 414 L{CX-D-PR} 418 L{CX-D-PR+12} 422 M{CX+D+PR-12} 414 L{CX+D+PR} 418 L{CX+D+PR-12} 422" fill="{LN}" stroke="none"/></g>')
-    b += t(CX, 410, "SPAN", 12, MU, anchor="middle", ls=3)
+    def lead(x1, y1, x2, y2): return f'<polyline points="{x1:.0f},{y1:.0f} {x2:.0f},{y2:.0f}" fill="none" stroke="{AC}" stroke-width="1.2"/><circle cx="{x1:.0f}" cy="{y1:.0f}" r="2.5" fill="{AC}"/>'
+    fx, fy, _ = proj(0, 14, 12); bx, by, _ = proj(0, -14, 12)
+    mxs = max(((proj(sx * M, sy * M, 16), (sx, sy)) for sx in (-1, 1) for sy in (-1, 1)), key=lambda q: q[0][0])
+    b += lead(OX + fx, OY + fy, 700, OY + fy) + lead(OX + bx, OY + by, 700, OY + by + 32 if abs(by - fy) < 20 else OY + by)
+    b += t(690, OY + fy + 5, "ESP32 CONTROLLER", 15, TX, anchor="end")
+    yb = OY + by + 32 if abs(by - fy) < 20 else OY + by
+    b += t(690, yb + 5, "BATTERY · POWER", 15, TX, anchor="end")
+    mx_, my_ = OX + mxs[0][0], OY + mxs[0][1]
+    b += lead(mx_, my_, 1030, 150) + f'<polyline points="1030,150 1042,150" fill="none" stroke="{AC}" stroke-width="1.2"/>'
+    b += t(1048, 155, "MOTOR · PROP", 15, TX) + t(1048, 175, "DETAIL A", 11, MU, ls=1)
     # title block
     X, Y = 700, 486
     b += f'<rect x="{X}" y="{Y}" width="460" height="70" fill="{BG}" stroke="{LN}" stroke-width="1.5"/>'

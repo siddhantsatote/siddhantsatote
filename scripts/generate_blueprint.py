@@ -194,8 +194,7 @@ def hero():
              f'<path d="M-6 28 L0 36 L6 28 Z" fill="{AC}" stroke="none"/></g>')
     items.append((proj(0, 0, 2)[2], body))
     items.sort(key=lambda it: -it[0])
-    shadow = (f'<g transform="{mat(plane(0, 0, -50))}"><circle r="72" fill="{LN}" fill-opacity=".08" stroke-dasharray="5 4" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></g>'
-              f'<polyline points="{pts([proj(0, 0, -8), proj(0, 0, -50)])}" fill="none" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>')
+    shadow = ''
     D = (f'<g transform="translate({OX} {OY})" stroke="{LN}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">{shadow}'
          f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
          + "".join(i[1] for i in items) + '</g></g>')

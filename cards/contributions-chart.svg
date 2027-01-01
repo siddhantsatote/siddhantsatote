@@ -50,36 +50,36 @@
   <g class="st-card">
     <text x="48" y="58" font-family="'Space Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.8" fill="#6b7280">THE LAST 12 MONTHS ON GITHUB</text>
     <text x="48" y="128">
-      <tspan font-family="'Instrument Serif', serif" font-size="64" fill="#111110">1,701</tspan>
+      <tspan font-family="'Instrument Serif', serif" font-size="64" fill="#111110">0</tspan>
       <tspan font-family="'Instrument Serif Italic', 'Instrument Serif', serif" font-style="italic" font-size="64" fill="#111110"> contributions</tspan>
     </text>
   </g>
 
   <!-- 12-Month Bar Chart -->
-  <rect x="48" y="257" width="30" height="93" rx="6" fill="#141413" style="transform-origin: 63.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.20s backwards;"/>
+  <rect x="48" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 63.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.20s backwards;"/>
 <text x="63.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Jan</text>
-<rect x="90" y="256" width="30" height="94" rx="6" fill="#141413" style="transform-origin: 105.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;"/>
+<rect x="90" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 105.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;"/>
 <text x="105.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Feb</text>
-<rect x="132" y="206" width="30" height="144" rx="6" fill="#141413" style="transform-origin: 147.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.30s backwards;"/>
+<rect x="132" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 147.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.30s backwards;"/>
 <text x="147.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Mar</text>
-<rect x="174" y="237" width="30" height="113" rx="6" fill="#141413" style="transform-origin: 189.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;"/>
+<rect x="174" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 189.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;"/>
 <text x="189.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Apr</text>
-<rect x="216" y="279" width="30" height="71" rx="6" fill="#141413" style="transform-origin: 231.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.40s backwards;"/>
+<rect x="216" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 231.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.40s backwards;"/>
 <text x="231.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">May</text>
-<rect x="258" y="218" width="30" height="132" rx="6" fill="#141413" style="transform-origin: 273.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;"/>
+<rect x="258" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 273.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;"/>
 <text x="273.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Jun</text>
-<rect x="300" y="190" width="30" height="160" rx="6" fill="#2b5cff" style="transform-origin: 315.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.50s backwards;"/>
-<text x="315.0" y="180" style="opacity: 0; animation: fadeUp 0.5s ease-out 0.80s forwards;" font-family="'Space Mono', monospace" font-size="11" font-weight="700" fill="#2b5cff" text-anchor="middle">283</text>
+<rect x="300" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 315.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.50s backwards;"/>
 <text x="315.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Jul</text>
-<rect x="342" y="236" width="30" height="114" rx="6" fill="#141413" style="transform-origin: 357.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards;"/>
+<rect x="342" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 357.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards;"/>
 <text x="357.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Aug</text>
-<rect x="384" y="337" width="30" height="13" rx="6" fill="#141413" style="transform-origin: 399.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.60s backwards;"/>
+<rect x="384" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 399.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.60s backwards;"/>
 <text x="399.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Sep</text>
-<rect x="426" y="344" width="30" height="6" rx="6" fill="#141413" style="transform-origin: 441.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;"/>
+<rect x="426" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 441.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;"/>
 <text x="441.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Oct</text>
-<rect x="468" y="342" width="30" height="8" rx="6" fill="#141413" style="transform-origin: 483.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.70s backwards;"/>
+<rect x="468" y="346" width="30" height="4" rx="6" fill="#141413" style="transform-origin: 483.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.70s backwards;"/>
 <text x="483.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Nov</text>
-<rect x="510" y="338" width="30" height="12" rx="6" fill="#d4d4d0" style="transform-origin: 525.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s backwards;"/>
+<rect x="510" y="346" width="30" height="4" rx="6" fill="#2b5cff" style="transform-origin: 525.0px 350px; animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s backwards;"/>
+<text x="525.0" y="336" style="opacity: 0; animation: fadeUp 0.5s ease-out 1.05s forwards;" font-family="'Space Mono', monospace" font-size="11" font-weight="700" fill="#2b5cff" text-anchor="middle">0</text>
 <text x="525.0" y="374" font-family="'Space Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">Dec</text>
 
 
@@ -101,7 +101,7 @@
   <!-- Metric 2: Active Days -->
   <g class="st-r2">
     <text x="640" y="222">
-      <tspan font-family="'Instrument Serif', serif" font-size="46" fill="#111110">234</tspan>
+      <tspan font-family="'Instrument Serif', serif" font-size="46" fill="#111110">0</tspan>
       <tspan font-family="'Instrument Serif', serif" font-size="46" fill="#9ca3af"> / 366</tspan>
     </text>
     <text x="640" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#6b7280">days with a commit</text>
@@ -111,7 +111,7 @@
 
   <!-- Metric 3: Busiest Day -->
   <g class="st-r3">
-    <text x="640" y="332" font-family="'Instrument Serif', serif" font-size="46" fill="#111110">48</text>
+    <text x="640" y="332" font-family="'Instrument Serif', serif" font-size="46" fill="#111110">0</text>
     <text x="640" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#6b7280">on the busiest day</text>
   </g>
 </svg>
